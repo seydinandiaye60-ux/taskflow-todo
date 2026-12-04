@@ -1,94 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101827" />
-  <meta name="description" content="Taskflow — a simple, focused task manager." />
-  <title>Taskflow — Get things done</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="Taskflow home">
-        <span class="brand-mark">✓</span><span>taskflow</span>
-      </a>
-      <div class="sidebar-label">WORKSPACE</div>
-      <nav class="nav-list" aria-label="Task filters">
-        <button class="nav-item active" data-filter="all"><span class="nav-icon">▦</span> All tasks <span class="nav-count" id="allCount">0</span></button>
-        <button class="nav-item" data-filter="active"><span class="nav-icon">◷</span> In progress <span class="nav-count" id="activeCount">0</span></button>
-        <button class="nav-item" data-filter="completed"><span class="nav-icon">✓</span> Completed <span class="nav-count" id="completedCount">0</span></button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="focus-card">
-          <div class="focus-icon">✦</div>
-          <strong>Stay focused.</strong>
-          <p>Small steps every day add up to big results.</p>
-        </div>
-        <div class="profile">
-          <div class="avatar">T</div>
-          <div><strong>My workspace</strong><span>Personal plan</span></div>
-          <span class="profile-dots">•••</span>
-        </div>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbLabel">All tasks</strong></div>
-        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><div class="top-avatar">T</div></div>
-      </header>
-
-      <section class="page-heading">
-        <div>
-          <p class="eyebrow">YOUR PERSONAL SPACE</p>
-          <h1 id="pageTitle">All tasks<span class="title-dot">.</span></h1>
-          <p class="subtitle">Make room for what matters. One task at a time.</p>
-        </div>
-        <div class="progress-widget">
-          <div class="progress-copy"><span>Daily progress</span><strong id="progressText">0%</strong></div>
-          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-          <small id="progressCaption">You’ve got this.</small>
-        </div>
-      </section>
-
-      <section class="stats-grid" aria-label="Task statistics">
-        <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-symbol purple">▦</span></div><strong id="totalStat">0</strong><small>In your workspace</small></article>
-        <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-symbol orange">◷</span></div><strong id="activeStat">0</strong><small>Ready for your focus</small></article>
-        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-symbol green">✓</span></div><strong id="completedStat">0</strong><small>Look at you go</small></article>
-      </section>
-
-      <section class="tasks-section">
-        <div class="section-heading">
-          <div><h2 id="listHeading">Your tasks</h2><p id="listSubheading">Keep your momentum going.</p></div>
-          <button class="clear-button" id="clearCompleted" type="button">Clear completed</button>
-        </div>
-
-        <form class="add-task-form" id="taskForm">
-          <span class="plus-icon">＋</span>
-          <input id="taskInput" type="text" maxlength="100" placeholder="What needs to get done?" autocomplete="off" aria-label="New task" required />
-          <select id="priorityInput" aria-label="Task priority">
-            <option value="normal">Normal</option>
-            <option value="high">High priority</option>
-            <option value="low">Low priority</option>
-          </select>
-          <button class="add-button" type="submit">Add task <span>↗</span></button>
-        </form>
-
-        <div class="task-list" id="taskList" aria-live="polite"></div>
-        <div class="empty-state" id="emptyState">
-          <div class="empty-illustration">✓</div>
-          <h3>Nothing on your list yet</h3>
-          <p>Add a task above and take the first step.</p>
-        </div>
-      </section>
-      <footer class="footer"><span>Made for a more focused day.</span><span>© <span id="year"></span> Taskflow</span></footer>
-    </main>
-  </div>
-</body>
-</html>
+:root {
+  --ink: #182235; --muted: #8791a3; --line: #edf0f5; --paper: #ffffff;
+  --canvas: #f7f8fc; --purple: #7457e8; --purple-soft: #f0edff;
+  --green: #20a779; --orange: #e59a43; --shadow: 0 12px 35px rgba(26,39,68,.055);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "DM Sans", sans-serif; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 250px minmax(0,1fr); }
+.sidebar { background: #111a2a; color: #fff; padding: 30px 19px 20px; display: flex; flex-direction: column; min-height: 100vh; }
+.brand { display:flex; align-items:center; gap:11px; color:#fff; text-decoration:none; font:800 22px "Manrope",sans-serif; letter-spacing:-1px; padding: 0 10px; }
+.brand-mark { width:31px; height:31px; display:grid; place-items:center; border-radius:10px; background:#795ef0; font-size:19px; }
+.sidebar-label { color:#778297; font-size:10px; font-weight:700; letter-spacing:1.7px; margin:56px 12px 15px; }
+.nav-list { display:grid; gap:7px; }
+.nav-item { border:0; width:100%; text-align:left; display:flex; align-items:center; gap:12px; padding:12px 13px; color:#a9b3c4; background:transparent; border-radius:9px; font-size:13px; transition:.2s; }
+.nav-item:hover { background:#1b2940; color:white; }
+.nav-item.active { background:#252d49; color:#fff; box-shadow: inset 3px 0 #8b73ff; }
+.nav-icon { width:17px; font-size:16px; text-align:center; color:#a998ff; }
+.nav-count { margin-left:auto; color:#8994a8; font-size:11px; }
+.sidebar-bottom { margin-top:auto; }
+.focus-card { background:linear-gradient(145deg,#252d49,#1b2940); border:1px solid #34405c; border-radius:13px; padding:16px; margin:0 2px 24px; }
+.focus-icon { color:#b8aaff; font-size:20px; margin-bottom:10px; }
+.focus-card strong { font:700 13px "Manrope"; }
+.focus-card p { color:#aab4c5; font-size:11px; line-height:1.6; margin:6px 0 0; }
+.profile { border-top:1px solid #2b3548; padding:19px 4px 0; display:flex; align-items:center; gap:10px; }
+.avatar,.top-avatar { width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:#e9e4ff; color:#6e55d7; font-weight:700; font-size:12px; }
+.profile strong,.profile span { display:block; font-size:11px; }
+.profile strong { color:#e8edf5; margin-bottom:4px; }
+.profile div:nth-child(2) span { color:#8490a4; font-size:10px; }
+.profile-dots { margin-left:auto; color:#8a95a7; letter-spacing:2px; }
+.main-content { max-width:1320px; width:100%; margin:0 auto; padding:0 5.2% 25px; }
+.topbar { height:78px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e9ecf2; }
+.breadcrumb { color:#9aa3b2; font-size:12px; }
+.breadcrumb span { padding:0 9px; color:#c4cad4; }
+.breadcrumb strong { color:#536075; font-weight:600; }
+.topbar-right { display:flex; align-items:center; gap:18px; }
+.today-label { color:#7e899b; font-size:11px; }
+.top-avatar { width:30px; height:30px; background:#202c42; color:white; }
+.page-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:25px; padding:43px 0 27px; }
+.eyebrow { font-size:9px; color:#9a8be7; font-weight:700; letter-spacing:1.8px; margin:0 0 11px; }
+h1,h2,h3,p { margin-top:0; }
+h1 { font:800 clamp(30px,4vw,39px) "Manrope",sans-serif; letter-spacing:-1.7px; margin:0; }
+.title-dot { color:var(--purple); }
+.subtitle { color:#9099a9; font-size:12px; margin:9px 0 0; }
+.progress-widget { width:205px; padding-bottom:2px; }
+.progress-copy { display:flex; justify-content:space-between; font-size:10px; color:#8c96a6; margin-bottom:9px; }
+.progress-copy strong { color:var(--purple); font-size:11px; }
+.progress-track { height:6px; background:#e8e5f7; border-radius:20px; overflow:hidden; }
+.progress-fill { width:0; height:100%; border-radius:20px; background:linear-gradient(90deg,#8c75f4,#5d46d4); transition:width .25s; }
+.progress-widget small { display:block; color:#a1a9b6; font-size:9px; margin-top:8px; }
+.stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+.stat-card { background:var(--paper); border:1px solid #eff1f6; border-radius:12px; padding:17px 19px; box-shadow:var(--shadow); }
+.stat-top { display:flex; justify-content:space-between; align-items:center; color:#8c96a7; font-size:11px; }
+.stat-symbol { width:27px; height:27px; border-radius:8px; display:grid; place-items:center; font-size:13px; }
+.purple { background:#f0edff; color:#795fe7; } .orange { background:#fff4e7; color:#d78b35; } .green { background:#e7f8f1; color:#20a779; }
+.stat-card > strong { display:block; font:800 25px "Manrope"; margin:9px 0 2px; letter-spacing:-1px; }
+.stat-card > small { color:#a0a8b5; font-size:10px; }
+.tasks-section { margin-top:37px; }
+.section-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.section-heading h2 { font:700 17px "Manrope"; margin:0 0 5px; letter-spacing:-.4px; }
+.section-heading p { color:#9aa3b1; font-size:10px; margin:0; }
+.clear-button { border:0; background:transparent; color:#9a8be7; font-size:10px; padding:8px 0 8px 10px; }
+.clear-button:hover { color:#5e48c7; }
+.add-task-form { background:#fff; border:1px solid #e9eaf2; border-radius:11px; padding:8px 9px 8px 14px; display:flex; align-items:center; gap:10px; box-shadow:0 5px 20px rgba(26,39,68,.035); }
+.plus-icon { color:#8b76ee; font-size:21px; }
+.add-task-form input { min-width:0; flex:1; border:0; outline:0; color:var(--ink); font-size:12px; background:transparent; }
+.add-task-form input::placeholder { color:#b0b7c3; }
+.add-task-form select { border:0; background:#f7f7fb; color:#778195; border-radius:7px; padding:9px 8px; font-size:10px; outline:0; }
+.add-button { border:0; background:#7258e5; color:#fff; border-radius:8px; padding:10px 14px; font-size:10px; font-weight:700; box-shadow:0 4px 10px #7258e533; }
+.add-button:hover { background:#6248d4; }
+.add-button span { margin-left:7px; font-size:13px; }
+.task-list { display:grid; gap:9px; margin-top:14px; }
+.task-row { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #eef0f5; border-radius:10px; padding:14px 15px; transition:.2s; animation:appear .2s ease; }
+@keyframes appear { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+.task-row:hover { border-color:#ddd8fa; box-shadow:0 5px 18px rgba(36,35,77,.04); }
+.task-check { appearance:none; flex:0 0 17px; width:17px; height:17px; border:1.5px solid #cbd0dc; border-radius:5px; margin:0; cursor:pointer; position:relative; }
+.task-check:checked { background:#7258e5; border-color:#7258e5; }
+.task-check:checked::after { content:"✓"; color:white; position:absolute; font-size:12px; left:2px; top:-1px; }
+.task-copy { min-width:0; flex:1; }
+.task-title { color:#39445a; font-size:12px; font-weight:600; overflow-wrap:anywhere; }
+.task-row.done .task-title { color:#aab1bd; text-decoration:line-through; }
+.task-meta { display:flex; align-items:center; gap:8px; margin-top:5px; color:#a3abba; font-size:9px; }
+.priority { border-radius:20px; padding:3px 7px; font-size:8px; font-weight:700; }
+.priority.high { background:#fff0ed; color:#df755e; } .priority.normal { background:#f0edff; color:#806ce0; } .priority.low { background:#eaf7f1; color:#36a47b; }
+.delete-button { border:0; background:transparent; color:#b7bec9; font-size:17px; padding:5px 7px; border-radius:6px; }
+.delete-button:hover { color:#df755e; background:#fff2ef; }
+.empty-state { display:none; text-align:center; padding:48px 15px; }
+.empty-state.show { display:block; }
+.empty-illustration { width:48px; height:48px; display:grid; place-items:center; border-radius:15px; margin:0 auto 13px; background:#f0edff; color:#806ce0; font-size:22px; }
+.empty-state h3 { font:700 14px "Manrope"; margin-bottom:6px; }
+.empty-state p { color:#9da6b4; font-size:11px; margin:0; }
+.footer { border-top:1px solid #e9ecf2; display:flex; justify-content:space-between; margin-top:48px; padding-top:17px; color:#a8afbb; font-size:9px; }
+@media (max-width: 850px) {
+  .app-shell { grid-template-columns:76px minmax(0,1fr); }
+  .sidebar { padding:25px 10px 18px; align-items:center; }
+  .brand { padding:0; } .brand > span:last-child,.sidebar-label,.nav-item:not(.active),.nav-item.active { font-size:0; }
+  .brand-mark { flex-shrink:0; }
+  .nav-list { width:100%; margin-top:48px; }
+  .nav-item { justify-content:center; padding:13px 4px; font-size:0; gap:0; }
+  .nav-icon { font-size:17px; }
+  .nav-count,.focus-card,.profile > div:nth-child(2),.profile-dots { display:none; }
+  .profile { justify-content:center; padding-top:17px; width:100%; }
+  .main-content { padding:0 4%; }
+}
+@media (max-width: 580px) {
+  .main-content { padding:0 17px 22px; }
+  .topbar { height:62px; }
+  .today-label { display:none; }
+  .page-heading { display:block; padding:31px 0 21px; }
+  .progress-widget { width:100%; margin-top:22px; }
+  .stats-grid { gap:8px; }
+  .stat-card { padding:12px 11px; }
+  .stat-top { font-size:9px; gap:4px; }
+  .stat-symbol { width:22px; height:22px; }
+  .stat-card > strong { font-size:21px; }
+  .stat-card > small { font-size:8px; }
+  .tasks-section { margin-top:29px; }
+  .add-task-form { flex-wrap:wrap; gap:8px; padding:10px; }
+  .add-task-form input { flex:1 1 calc(100% - 35px); }
+  .add-task-form select { margin-left:25px; flex:1; }
+  .add-button { flex:1; }
+  .task-row { padding:12px 11px; gap:9px; }
+  .footer { margin-top:35px; }
+}
